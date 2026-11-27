@@ -2,7 +2,7 @@
 import pandas as pd  # Bruges til at oprette og håndtere dataserier
 import pytest  # Bruges til at teste koden og kontrollere forventede fejl
 
-from afkast import beregn_afkast  # Importerer funktionen fra afkast.py
+from DEL_1_grundlæggende_værktøjer.afkast import beregn_afkast  # Importerer funktionen fra afkast.py
 
 
 def test_beregner_korrekte_afkast():

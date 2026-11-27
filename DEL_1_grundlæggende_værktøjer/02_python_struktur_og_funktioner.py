@@ -68,11 +68,13 @@ import matplotlib.pyplot as plt
 stock_prices = pd.read_csv(
     "https://raw.githubusercontent.com/plotly/datasets/master/stockdata.csv"
 )
+#%%
+stock_prices = stock_prices.reset_index()
 
 #%%
 print(stock_prices.head())
 print(stock_prices.shape)
-print(stock_prices.info())
+stock_prices.info()
 
 # %%
 stock_prices_long = stock_prices.melt(
@@ -118,7 +120,7 @@ print(stock_prices_sorted.head())
 
 # %%
 #Sortér efter den største daglige kursændring
-aktier = stock_prices.columns.drop("Date")
+aktier = stock_prices.columns.drop('Date')
 daglige_aendringer = stock_prices[aktier].pct_change() * 100
 
 daglige_aendringer.columns = [
@@ -131,6 +133,7 @@ stock_prices_and_returns = pd.concat(
 )
 
 print(stock_prices_and_returns.head())
+
 # %%
 #Groupby() efter år, og find gennemsnitligt afkast per år
 stock_prices_and_returns["Date"] = pd.to_datetime(
@@ -145,12 +148,12 @@ afkast_kolonner = stock_prices_and_returns.columns[
     stock_prices_and_returns.columns.str.endswith("_pct_change")
 ]
 
+#Arithmetic mean of daily returns per year
 årligt_gennemsnitsafkast = (
     stock_prices_and_returns
     .groupby("År")[afkast_kolonner]
     .mean()
 )
-
 print(årligt_gennemsnitsafkast)
 
 # %%
@@ -234,7 +237,7 @@ for i in range(1, len(msft)):
     kursaendringer.append(aendring)
 #%%
     #Daglige kursændringer kan lettere bestemmes således med NumPy:
-kursaendringer = stock_prices.drop(columns=["År"]).diff()
+kursaendringer = stock_prices.diff()
 
 kursaendringer.head()
 # %%
@@ -266,25 +269,6 @@ gennemsnitligt_dagligt_afkast = (
     (1 + årligt_afkast) ** (1 / antal_dage) - 1
 )
 
-print((gennemsnitligt_dagligt_afkast.drop(columns=["År"]) * 100).round(4))
-
-# %%
-## Test og Fejlfinding
-#Laver en funktion, der beregner afkast:
-
-import pandas as pd
+print((gennemsnitligt_dagligt_afkast * 100).round(4))
 
 
-def beregn_afkast(priser):
-    if not isinstance(priser, pd.Series):
-        raise TypeError("Priser skal være en pandas Series.")
-
-    if priser.empty:
-        raise ValueError("Prisserien må ikke være tom.")
-
-    if not pd.api.types.is_numeric_dtype(priser):
-        raise TypeError("Priser skal være numeriske.")
-
-    return priser.pct_change(fill_method=None)
-
-# %%

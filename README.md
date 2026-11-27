@@ -30,7 +30,8 @@ Praktiske øvelser i databehandling og numeriske beregninger med historiske akti
 - Analyse af afkast på tværs af aktier.
 - Udvikling og test af en genbrugelig afkastfunktion med pytest.
 
-**Datasæt:** `stockdata.csv` – historiske aktiekurser for fem aktier i perioden 2007–2016.
+**Datasæt:** stock_prices fra github (ekstern URL): "https://raw.githubusercontent.com/plotly/datasets/master/stockdata.csv"
+ – historiske aktiekurser for fem aktier i perioden 2007–2016.
 
 ### 3. Dataaudit og visualisering – Bike Sharing
 
@@ -83,7 +84,7 @@ Projektet kræver Python 3.12 eller nyere.
    ```bash
    python 01_arbejdsmiljø_og_baseline.py
    python afkast.py
-   python 03_bike_sharing.py
+   python 03_datahåndtering_og_analyse.py
    ```
 
 5. Kør automatiserede tests:

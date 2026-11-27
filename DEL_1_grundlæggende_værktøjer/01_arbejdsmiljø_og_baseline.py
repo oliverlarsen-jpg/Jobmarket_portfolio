@@ -1,7 +1,22 @@
 #%%
 import sys
-print("Python virker!")
+print("Jupyter virker!")
 print(sys.executable)
+print(sys.version)
+
+# %%
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+data = pd.Series([100, 105, 103, 110, 115])
+
+print("Gennemsnit:", data.mean())
+print("Standardafvigelse:", data.std())
+
+plt.plot(data)
+plt.title("Test af Jupyter og Matplotlib")
+plt.show()
 
 #%%
 import pandas as pd

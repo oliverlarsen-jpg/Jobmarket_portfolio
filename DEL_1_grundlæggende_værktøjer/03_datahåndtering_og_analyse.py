@@ -11,6 +11,9 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 #%%
+print('hej')
+
+#%%
 bike_sharing = pd.read_csv("03_bike_sharing.csv")
 
 #%%

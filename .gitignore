@@ -1,6 +1,7 @@
 
 # Virtuelle Python-miljoeer
 .venv/
+.venv_old/
 venv/
 env/
 
